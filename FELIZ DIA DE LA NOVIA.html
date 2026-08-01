@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09000f">
+<title>Para Sofía ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+    background:#030006;
+    color:white;
+    font-family:'Montserrat',sans-serif;
+    overflow-x:hidden;
+}
+
+body{
+    min-height:100vh;
+}
+
+/* =========================
+   FONDO
+========================= */
+
+#particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+        radial-gradient(circle at 50% 35%,rgba(255,0,102,.18),transparent 25%),
+        radial-gradient(circle at 10% 90%,rgba(115,0,255,.18),transparent 30%),
+        radial-gradient(circle at 90% 10%,rgba(255,40,120,.12),transparent 25%),
+        linear-gradient(145deg,#030006,#10000f,#050008);
+}
+
+.background::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        radial-gradient(circle,white 1px,transparent 1.5px),
+        radial-gradient(circle,#ff9fc7 1px,transparent 1.5px);
+    background-size:75px 75px,120px 120px;
+    opacity:.3;
+    animation:stars 20s linear infinite;
+}
+
+@keyframes stars{
+    to{
+        background-position:100px 100px,-100px -50px;
+    }
+}
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+}
+
+.glow1{
+    width:300px;
+    height:300px;
+    background:#ff0066;
+    left:-150px;
+    top:15%;
+    animation:glowMove 8s infinite alternate;
+}
+
+.glow2{
+    width:350px;
+    height:350px;
+    background:#7500ff;
+    right:-180px;
+    bottom:0;
+    animation:glowMove 10s infinite alternate-reverse;
+}
+
+@keyframes glowMove{
+    to{
+        transform:translate(60px,-50px) scale(1.2);
+    }
+}
+
+/* =========================
+   CORAZONES
+========================= */
+
+.heart{
+    position:fixed;
+    bottom:-60px;
+    color:#ff4c91;
+    text-shadow:
+        0 0 10px #ff2878,
+        0 0 25px #ff2878,
+        0 0 45px rgba(255,0,100,.5);
+    pointer-events:none;
+    z-index:1;
+    animation:rise linear forwards;
+}
+
+@keyframes rise{
+    0%{
+        transform:translateY(0) rotate(0deg) scale(.5);
+        opacity:0;
+    }
+
+    10%{
+        opacity:.9;
+    }
+
+    50%{
+        transform:translateY(-50vh) translateX(var(--move)) rotate(20deg);
+    }
+
+    100%{
+        transform:translateY(-120vh) translateX(calc(var(--move)*-1)) rotate(-25deg);
+        opacity:0;
+    }
+}
+
+/* =========================
+   PORTADA
+========================= */
+
+#intro{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:25px;
+    position:relative;
+    transition:1s ease;
+}
+
+#intro.hide{
+    opacity:0;
+    transform:scale(1.15);
+    pointer-events:none;
+}
+
+.intro-content{
+    width:100%;
+    max-width:900px;
+}
+
+.date{
+    color:#ffabc9;
+    font-size:11px;
+    letter-spacing:5px;
+    margin-bottom:20px;
+    text-transform:uppercase;
+}
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(55px,12vw,115px);
+    font-weight:400;
+    line-height:.9;
+    color:white;
+    text-shadow:
+        0 0 10px #ff4b91,
+        0 0 30px #ff176c,
+        0 0 70px rgba(255,0,100,.5);
+}
+
+.subtitle{
+    margin:20px auto 30px;
+    max-width:600px;
+    color:#e8cbd9;
+    font-size:13px;
+    line-height:1.8;
+    letter-spacing:1px;
+}
+
+/* =========================
+   CORAZÓN 3D
+========================= */
+
+.heart-container{
+    width:230px;
+    height:220px;
+    margin:0 auto;
+    perspective:1000px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.heart3d{
+    width:125px;
+    height:125px;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:heart3d 5s ease-in-out infinite;
+}
+
+.heart3d:before,
+.heart3d:after{
+    content:"";
+    position:absolute;
+    width:72px;
+    height:115px;
+    top:15px;
+    border-radius:70px 70px 0 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffbfd8,
+            #ff3d82 35%,
+            #d60059 70%,
+            #690029
+        );
+
+    box-shadow:
+        inset 8px 8px 15px rgba(255,255,255,.3),
+        inset -12px -12px 20px rgba(50,0,25,.4),
+        0 0 25px #ff2878,
+        0 0 70px rgba(255,0,100,.5);
+
+    transform-origin:0 100%;
+}
+
+.heart3d:before{
+    left:50px;
+    transform:rotate(-45deg);
+}
+
+.heart3d:after{
+    left:5px;
+    transform:rotate(45deg);
+    transform-origin:100% 100%;
+}
+
+.heart-light{
+    position:absolute;
+    z-index:10;
+    left:42px;
+    top:35px;
+    font-size:35px;
+    color:white;
+    filter:drop-shadow(0 0 15px white);
+    transform:translateZ(50px);
+}
+
+@keyframes heart3d{
+    0%,100%{
+        transform:
+            rotateY(-20deg)
+            rotateX(8deg)
+            scale(.95);
+    }
+
+    25%{
+        transform:
+            rotateY(35deg)
+            rotateX(-5deg)
+            translateY(-10px)
+            scale(1.05);
+    }
+
+    50%{
+        transform:
+            rotateY(0deg)
+            rotateX(12deg)
+            scale(.96);
+    }
+
+    75%{
+        transform:
+            rotateY(-35deg)
+            rotateX(-5deg)
+            translateY(-10px)
+            scale(1.05);
+    }
+}
+
+/* =========================
+   BOTÓN
+========================= */
+
+.enter{
+    position:relative;
+    border:none;
+    padding:17px 38px;
+    border-radius:50px;
+    color:white;
+    background:linear-gradient(135deg,#ff2879,#bd0051);
+    font-weight:700;
+    letter-spacing:2px;
+    box-shadow:
+        0 0 20px rgba(255,30,120,.6),
+        0 10px 40px rgba(0,0,0,.4);
+    cursor:pointer;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.enter:hover{
+    transform:scale(1.05);
+}
+
+.enter:active{
+    transform:scale(.94);
+}
+
+.enter::after{
+    content:"";
+    position:absolute;
+    width:80px;
+    height:100%;
+    left:-100px;
+    top:0;
+    background:rgba(255,255,255,.4);
+    transform:skewX(-25deg);
+    animation:shine 3s infinite;
+}
+
+@keyframes shine{
+    0%{left:-100px}
+    40%,100%{left:130%}
+}
+
+/* =========================
+   CONTENIDO PRINCIPAL
+========================= */
+
+#main{
+    display:none;
+    position:relative;
+    min-height:100vh;
+    padding:50px 18px 100px;
+}
+
+#main.show{
+    display:block;
+    animation:showMain 1.2s ease;
+}
+
+@keyframes showMain{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.container{
+    max-width:720px;
+    margin:auto;
+}
+
+/* =========================
+   CABECERA
+========================= */
+
+.welcome{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.welcome .mini{
+    color:#ff8eb8;
+    font-size:12px;
+    letter-spacing:4px;
+}
+
+.welcome h2{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(60px,13vw,95px);
+    font-weight:400;
+    color:#ffb2d0;
+    text-shadow:0 0 25px rgba(255,40,120,.5);
+    margin-top:5px;
+}
+
+.welcome p{
+    color:#d7b9ca;
+    font-size:13px;
+}
+
+/* =========================
+   CARTA
+========================= */
+
+.card{
+    position:relative;
+    padding:38px 25px;
+    border-radius:30px;
+    background:rgba(22,5,24,.62);
+    border:1px solid rgba(255,120,175,.25);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.55),
+        inset 0 1px rgba(255,255,255,.1),
+        0 0 80px rgba(255,0,100,.08);
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:30px;
+    pointer-events:none;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,120,175,.5),
+            transparent 35%,
+            transparent 65%,
+            rgba(140,70,255,.3)
+        );
+    z-index:-1;
+}
+
+.big-heart{
+    text-align:center;
+    font-size:40px;
+    animation:beat 1.3s infinite;
+    filter:drop-shadow(0 0 15px #ff2878);
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1)}
+    15%{transform:scale(1.25)}
+    30%{transform:scale(1)}
+    45%{transform:scale(1.12)}
+}
+
+.card h3{
+    font-family:'Great Vibes',cursive;
+    color:#ff9fc6;
+    font-size:55px;
+    font-weight:400;
+    text-align:center;
+    margin:5px 0 20px;
+}
+
+.message{
+    text-align:center;
+    font-size:14px;
+    line-height:2;
+    color:#f5e5ed;
+}
+
+.message b{
+    color:#ff9bc3;
+}
+
+.divider{
+    width:90px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,#ff5d9c,transparent);
+    margin:28px auto;
+    box-shadow:0 0 12px #ff3980;
+}
+
+.quote{
+    text-align:center;
+    font-family:'Great Vibes',cursive;
+    font-size:35px;
+    line-height:1.3;
+    color:white;
+    text-shadow:0 0 15px rgba(255,70,140,.4);
+}
+
+.signature{
+    text-align:center;
+    margin-top:25px;
+    color:#c9aabb;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.signature strong{
+    display:block;
+    margin-top:5px;
+    font-family:'Great Vibes',cursive;
+    font-size:38px;
+    color:#ff82b1;
+    letter-spacing:0;
+    text-transform:none;
+}
+
+/* =========================
+   SECCIÓN RECUERDO
+========================= */
+
+.memory{
+    margin-top:25px;
+    text-align:center;
+}
+
+.memory-title{
+    font-family:'Great Vibes',cursive;
+    color:#ff9ec5;
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.memory-text{
+    color:#cdb5c4;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.memory-box{
+    margin-top:18px;
+    min-height:180px;
+    border:1px dashed rgba(255,130,180,.3);
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    background:rgba(255,255,255,.025);
+}
+
+.memory-box span{
+    font-size:12px;
+    color:#a98b9e;
+    line-height:1.7;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.action{
+    border:1px solid rgba(255,130,180,.25);
+    color:#f5dce8;
+    background:rgba(255,255,255,.05);
+    padding:12px 18px;
+    border-radius:50px;
+    font-size:11px;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.action:hover{
+    background:rgba(255,50,130,.15);
+    border-color:#ff5796;
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final{
+    text-align:center;
+    margin-top:70px;
+    padding-bottom:30px;
+}
+
+.final .line{
+    color:#8e7183;
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.final h4{
+    font-family:'Great Vibes',cursive;
+    font-size:55px;
+    font-weight:400;
+    color:#ff9fc5;
+    margin:10px 0;
+}
+
+.final p{
+    color:#d5bdc9;
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.8);
+    backdrop-filter:blur(15px);
+    opacity:0;
+    visibility:hidden;
+    transition:.4s;
+}
+
+.modal.open{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-content{
+    width:min(500px,100%);
+    text-align:center;
+    background:
+        radial-gradient(circle at top,#3b0b2c,#0c0311 65%);
+    border:1px solid rgba(255,120,175,.35);
+    border-radius:30px;
+    padding:40px 25px;
+    box-shadow:0 0 100px rgba(255,0,110,.25);
+    transform:scale(.85) translateY(30px);
+    transition:.5s;
+}
+
+.modal.open .modal-content{
+    transform:scale(1) translateY(0);
+}
+
+.modal-heart{
+    font-size:55px;
+    animation:beat 1.2s infinite;
+}
+
+.modal h5{
+    font-family:'Great Vibes',cursive;
+    color:#ff9fc6;
+    font-size:52px;
+    font-weight:400;
+    margin:8px 0;
+}
+
+.modal p{
+    color:#ead7e1;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.close{
+    margin-top:25px;
+    border:none;
+    border-radius:50px;
+    background:#ff337d;
+    color:white;
+    padding:12px 25px;
+    cursor:pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    .heart-container{
+        transform:scale(.88);
+        margin-top:-5px;
+        margin-bottom:-5px;
+    }
+
+    .title{
+        font-size:58px;
+    }
+
+    .subtitle{
+        font-size:12px;
+        max-width:330px;
+    }
+
+    .card{
+        padding:32px 20px;
+    }
+
+    .message{
+        font-size:13px;
+    }
+
+    .quote{
+        font-size:31px;
+    }
+
+    #main{
+        padding-top:35px;
+    }
+}
+
+@media(max-height:700px){
+
+    .heart-container{
+        transform:scale(.65);
+        margin-top:-30px;
+        margin-bottom:-35px;
+    }
+
+    .date{
+        margin-bottom:8px;
+    }
+
+    .subtitle{
+        margin:10px auto 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FONDO -->
+<div class="background">
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+</div>
+
+<div id="particles"></div>
+
+
+<!-- =========================
+     PORTADA
+========================= -->
+
+<section id="intro">
+
+    <div class="intro-content">
+
+        <div class="date">
+            01 · AGOSTO · 2026
+        </div>
+
+        <div class="heart-container">
+            <div class="heart3d">
+                <div class="heart-light">♡</div>
+            </div>
+        </div>
+
+        <h1 class="title">
+            Feliz Día<br>
+            de la Novia
+        </h1>
+
+        <p class="subtitle">
+            Preparé algo pequeño para una persona que significa
+            muchísimo para mí...
+        </p>
+
+        <button class="enter" id="enter">
+            ENTRAR ♥
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTENIDO
+========================= -->
+
+<main id="main">
+
+    <div class="container">
+
+        <div class="welcome">
+
+            <div class="mini">
+                PARA TI
+            </div>
+
+            <h2>Sofía</h2>
+
+            <p>
+                Esta página tiene un solo propósito...
+                hacerte sonreír.
+            </p>
+
+        </div>
+
+
+        <!-- CARTA -->
+
+        <section class="card">
+
+            <div class="big-heart">
+                ♥
+            </div>
+
+            <h3>
+                Mi niña...
+            </h3>
+
+            <div class="message">
+
+                Hoy, 1 de agosto, quiero recordarte lo especial
+                que eres para mí.
+
+                <br><br>
+
+                Tal vez no existan palabras suficientes para explicar
+                todo lo que siento, pero quiero que sepas que
+                <b>me haces muy feliz</b>.
+
+                <br><br>
+
+                Gracias por cada conversación, cada risa, cada momento
+                bonito y también por esas pequeñas cosas que quizá tú
+                consideras insignificantes, pero que yo guardo con
+                muchísimo cariño.
+
+                <br><br>
+
+                Desde que llegaste a mi vida, hay momentos que se
+                sienten diferentes. Los días normales pueden convertirse
+                en recuerdos especiales simplemente porque estás tú.
+
+                <br><br>
+
+                No sé exactamente qué nos espera más adelante,
+                pero sí sé algo:
+
+                <br><br>
+
+                <b>
+                Quiero seguir compartiendo momentos contigo,
+                seguir conociéndote, apoyándote, cuidándote y
+                haciendo recuerdos que algún día podamos mirar
+                juntos y decir: “qué bonito fue todo esto”.
+                </b>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="quote">
+                “De todas las casualidades bonitas
+                que pudieron pasarme,
+                tú eres mi favorita.”
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="signature">
+
+                FELIZ DÍA DE LA NOVIA
+
+                <strong>
+                    Para Sofía ♥
+                </strong>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button class="action" id="surprise">
+                    ✦ Una sorpresa
+                </button>
+
+                <button class="action" id="hearts">
+                    ♡ Llenar de corazones
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECUERDO -->
+
+        <section class="memory">
+
+            <div class="memory-title">
+                Nuestro pequeño espacio
+            </div>
+
+            <p class="memory-text">
+                Porque las mejores historias no se escriben de una sola vez...
+                se van construyendo con pequeños momentos.
+            </p>
+
+            <div class="memory-box">
+
+                <span>
+                    Aquí puedes colocar después una foto de ustedes ❤️
+                    <br><br>
+                    Solo agrega una imagen llamada
+                    <b>foto.jpg</b> en la misma carpeta
+                    y podrás convertir este espacio en
+                    un recuerdo de ustedes.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL -->
+
+        <section class="final">
+
+            <div class="line">
+                Y ANTES DE QUE TE VAYAS...
+            </div>
+
+            <h4>
+                Te quiero muchísimo
+            </h4>
+
+            <p>
+                Gracias por existir y por formar parte de mi vida.
+                <br>
+                Feliz Día de la Novia, Sofía. ♥
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- =========================
+     MODAL SORPRESA
+========================= -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heart">
+            💗
+        </div>
+
+        <h5>
+            Una última cosita...
+        </h5>
+
+        <p>
+
+            Entre tantas personas que existen en este mundo,
+            qué bonito fue coincidir contigo.
+
+            <br><br>
+
+            Ojalá podamos seguir llenando nuestra historia
+            de risas, momentos inesperados, abrazos,
+            conversaciones interminables y recuerdos
+            que algún día nos hagan sonreír.
+
+            <br><br>
+
+            Y si algún día dudas de lo importante que eres,
+            vuelve a esta página y recuerda que alguien
+            pensó en ti y decidió hacerte algo especialmente
+            para verte sonreír.
+
+            <br><br>
+
+            <b>
+                Te quiero muchísimo, Sofía. ❤️
+            </b>
+
+        </p>
+
+        <button class="close" id="close">
+            Cerrar ♥
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   CORAZONES FLOTANTES
+========================================= */
+
+const particles = document.getElementById("particles");
+
+const symbols = [
+    "♥",
+    "♡",
+    "❤",
+    "✦",
+    "✧",
+    "⋆"
+];
+
+function createHeart(extra=false){
+
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+
+    heart.textContent =
+        symbols[Math.floor(Math.random()*symbols.length)];
+
+    const size =
+        extra
+        ? 12 + Math.random()*30
+        : 10 + Math.random()*22;
+
+    const duration =
+        6 + Math.random()*8;
+
+    heart.style.left =
+        Math.random()*100 + "%";
+
+    heart.style.fontSize =
+        size + "px";
+
+    heart.style.animationDuration =
+        duration + "s";
+
+    heart.style.setProperty(
+        "--move",
+        (Math.random()*180-90)+"px"
+    );
+
+    particles.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },(duration+2)*1000);
+}
+
+
+/* Corazones permanentes */
+
+setInterval(()=>{
+    createHeart();
+},650);
+
+
+for(let i=0;i<15;i++){
+
+    setTimeout(()=>{
+        createHeart();
+    },i*250);
+
+}
+
+
+/* =========================================
+   EXPLOSIÓN DE CORAZONES
+========================================= */
+
+function heartExplosion(amount=40){
+
+    for(let i=0;i<amount;i++){
+
+        setTimeout(()=>{
+            createHeart(true);
+        },i*50);
+
+    }
+
+}
+
+
+/* =========================================
+   CONFETI
+========================================= */
+
+function confetti(){
+
+    for(let i=0;i<80;i++){
+
+        const piece =
+            document.createElement("div");
+
+        piece.style.position="fixed";
+        piece.style.top="-20px";
+        piece.style.left=
+            Math.random()*100+"%";
+
+        piece.style.width="6px";
+        piece.style.height="10px";
+
+        piece.style.zIndex="100";
+
+        piece.style.background=
+            `hsl(${Math.random()*360},90%,70%)`;
+
+        piece.style.transform=
+            `rotate(${Math.random()*360}deg)`;
+
+        const duration=
+            2+Math.random()*2;
+
+        piece.animate(
+
+            [
+                {
+                    transform:
+                        "translateY(0) rotate(0deg)",
+                    opacity:1
+                },
+
+                {
+                    transform:
+                        `translateY(110vh) rotate(720deg)`,
+                    opacity:0
+                }
+            ],
+
+            {
+                duration:duration*1000,
+                easing:"linear"
+            }
+
+        );
+
+        document.body.appendChild(piece);
+
+        setTimeout(()=>{
+            piece.remove();
+        },duration*1000+500);
+
+    }
+
+}
+
+
+/* =========================================
+   ENTRAR
+========================================= */
+
+const enter =
+    document.getElementById("enter");
+
+const intro =
+    document.getElementById("intro");
+
+const main =
+    document.getElementById("main");
+
+enter.addEventListener("click",()=>{
+
+    intro.classList.add("hide");
+
+    heartExplosion(30);
+
+    confetti();
+
+    setTimeout(()=>{
+
+        intro.style.display="none";
+
+        main.classList.add("show");
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    },850);
+
+});
+
+
+/* =========================================
+   SORPRESA
+========================================= */
+
+const surprise =
+    document.getElementById("surprise");
+
+const modal =
+    document.getElementById("modal");
+
+surprise.addEventListener("click",()=>{
+
+    modal.classList.add("open");
+
+    heartExplosion(25);
+
+});
+
+
+/* =========================================
+   CERRAR MODAL
+========================================= */
+
+const close =
+    document.getElementById("close");
+
+close.addEventListener("click",()=>{
+
+    modal.classList.remove("open");
+
+});
+
+
+modal.addEventListener("click",(event)=>{
+
+    if(event.target===modal){
+
+        modal.classList.remove("open");
+
+    }
+
+});
+
+
+/* =========================================
+   MÁS CORAZONES
+========================================= */
+
+document
+    .getElementById("hearts")
+    .addEventListener("click",()=>{
+
+        heartExplosion(70);
+
+    });
+
+
+/* =========================================
+   MOVIMIENTO 3D DEL CORAZÓN
+========================================= */
+
+const heart3d =
+    document.querySelector(".heart3d");
+
+document.addEventListener("pointermove",(event)=>{
+
+    if(intro.classList.contains("hide"))
+        return;
+
+    const x =
+        (event.clientX/window.innerWidth-.5)*35;
+
+    const y =
+        (event.clientY/window.innerHeight-.5)*25;
+
+    heart3d.style.animation="none";
+
+    heart3d.style.transform=
+        `rotateY(${x}deg) rotateX(${-y}deg)`;
+
+});
+
+
+/* =========================================
+   AL SALIR DEL MOUSE
+========================================= */
+
+document.addEventListener("pointerleave",()=>{
+
+    heart3d.style.animation=
+        "heart3d 5s ease-in-out infinite";
+
+});
+
+
+/* =========================================
+   DOBLE CLICK / TOQUE EN PANTALLA
+========================================= */
+
+document.addEventListener("dblclick",(event)=>{
+
+    if(!intro.classList.contains("hide")){
+
+        heartExplosion(25);
+
+    }
+
+});
+
+
+/* =========================================
+   EFECTO INICIAL
+========================================= */
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        heartExplosion(10);
+
+    },1000);
+
+});
+
+</script>
+
+</body>
+</html>
